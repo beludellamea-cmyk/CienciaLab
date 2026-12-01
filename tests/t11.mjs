@@ -1,0 +1,10 @@
+import {launch} from './h.mjs';
+const t = await launch();
+await t.ev(() => window.__CL.startIntro(true));
+await t.ev(() => window.__CL.open('m-unipluri'));
+await t.sleep(3000);
+await t.ev(() => { const M = window.__CL.E.mod.test; M.select('gato'); M.place('gato','uni'); M.place('ameba','uni'); M.place('gato','pluri'); });
+await t.sleep(1500);
+console.log(await t.shot('95-unipluri'), JSON.stringify(await t.ev(() => window.__CL.E.mod.test.S.placed)));
+console.log('errors', t.errors.filter(e=>!e.includes('404')));
+await t.close();

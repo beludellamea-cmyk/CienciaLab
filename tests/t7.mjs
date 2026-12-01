@@ -1,0 +1,12 @@
+import {launch} from './h.mjs';
+const t = await launch();
+await t.ev(() => window.__CL.startIntro(true));
+await t.ev(() => window.__CL.open('e-mision'));
+await t.sleep(3000);
+await t.ev(() => { const M = window.__CL.E.mod.test; M.choose(0); });
+await t.sleep(300);
+await t.ev(() => { const M = window.__CL.E.mod.test; M.choose(1); });
+await t.sleep(2000);
+console.log(await t.shot('60-mision'), JSON.stringify(await t.ev(() => window.__CL.E.mod.test.S.lit)));
+console.log('errors', t.errors.filter(e=>!e.includes('404')));
+await t.close();

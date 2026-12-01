@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#120b3a">
+<meta name="description" content="CIENCIALAB 3D. Explorá, experimentá y descubrí: ELECTROLAB (energía) y MICROVERSO (la célula). Laboratorio 3D interactivo y accesible.">
+<title>CIENCIALAB 3D | Explorá, experimentá y descubrí</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#panel">Ir a los controles</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<div id="ui">
+  <header id="top">
+    <div class="left">
+      <button id="btnHome" class="btn ico" type="button" aria-label="Volver al laboratorio (inicio)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V21h-6v-6H9v6H3z"/></svg><span>INICIO</span></button>
+      <button id="btnBack" class="btn ico" type="button" aria-label="Volver atrás"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ATRÁS</span></button>
+      <h1 id="crumb" aria-live="polite">CIENCIALAB 3D</h1>
+    </div>
+    <div class="right">
+      <button id="btn2d" class="btn ico" type="button" aria-pressed="false" aria-label="Alternar vista 2D accesible"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M4 10h16M10 10v9" stroke="currentColor" stroke-width="2.6"/></svg><span>VISTA 2D</span></button>
+      <button id="btnVoice" class="btn ico" type="button" aria-pressed="true" aria-label="Lectura en voz alta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>VOZ</span></button>
+      <button id="btnSettings" class="btn ico" type="button" aria-haspopup="dialog" aria-label="Ajustes de accesibilidad"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>AJUSTES</span></button>
+    </div>
+  </header>
+
+  <main id="menu" aria-live="polite"></main>
+
+  <aside id="panel" aria-label="Controles de la actividad" hidden>
+    <button id="panelToggle" class="btn" type="button" aria-expanded="true">CONTROLES</button>
+    <div id="panelBody"></div>
+  </aside>
+
+  <div id="labels" aria-hidden="true"></div>
+  <div id="ocular" hidden aria-label="Vista por el ocular del microscopio"></div>
+  <div id="fotoCard" hidden></div>
+
+  <div id="novaSlot"><button id="novaBtn" type="button" aria-label="Nova: repetir la consigna en voz alta"></button></div>
+  <div id="sub" role="status" aria-live="polite"><span id="subText"></span></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="veil"></div>
+  <div id="titlecard" hidden></div>
+  <button id="skipIntro" class="btn" type="button" hidden>SALTAR INTRODUCCIÓN</button>
+
+  <section id="view2d" hidden aria-label="Vista 2D accesible"></section>
+
+  <dialog id="settings" aria-labelledby="settingsTitle"></dialog>
+</div>
+
+<noscript><p style="position:fixed;inset:0;padding:2rem;background:#120b3a;color:#fff;font:700 1.4rem sans-serif">CIENCIALAB 3D necesita JavaScript. Activalo en tu navegador para jugar.</p></noscript>
+<script src="assets/fotos/fotos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

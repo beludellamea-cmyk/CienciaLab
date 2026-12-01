@@ -1,0 +1,14 @@
+import {launch} from './h.mjs';
+const t = await launch();
+await t.ev(() => window.__CL.startIntro(true));
+await t.ev(() => window.__CL.open('m-explorador'));
+await t.sleep(3500);
+console.log(await t.shot('70-explorador-animal'));
+await t.ev(() => { const M = window.__CL.E.mod.test; M.S.auto = false; M.select('mitocondria'); });
+await t.sleep(2000);
+console.log(await t.shot('71-explorador-mito'));
+await t.ev(() => { const M = window.__CL.E.mod.test; M.select(null); M.setKind('vegetal'); M.S.auto=false; M.applyExplode(1); });
+await t.sleep(2500);
+console.log(await t.shot('72-explorador-vegetal-explo'));
+console.log('errors', t.errors.filter(e=>!e.includes('404')));
+await t.close();

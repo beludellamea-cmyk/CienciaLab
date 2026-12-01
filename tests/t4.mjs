@@ -1,0 +1,12 @@
+import {launch} from './h.mjs';
+const t = await launch();
+await t.ev(() => window.__CL.startIntro(true));
+await t.ev(() => window.__CL.open('e-movimiento'));
+await t.sleep(2000);
+console.log(await t.shot('30-movimiento'));
+const r = await t.ev(() => { const M = window.__CL.E.mod.test; M.setMu('sin'); M.setH(4); M.release(); return M.S.running; });
+await t.sleep(5000);
+console.log(JSON.stringify(await t.ev(() => { const M = window.__CL.E.mod.test; const e = M.energies(); return {s: M.S.s, v: M.S.v, maxR: M.S.maxRight, err: e.pe+e.ke+e.q-M.S.E0}; })));
+console.log(await t.shot('31-movimiento-run'));
+console.log('errors', t.errors.filter(e=>!e.includes('404')));
+await t.close();

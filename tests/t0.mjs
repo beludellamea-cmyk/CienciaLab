@@ -1,0 +1,10 @@
+import {launch} from './h.mjs';
+const t = await launch();
+console.log('gl:', await t.ev(() => !!window.__CL.E.renderer));
+await t.sleep(1500);
+console.log(await t.shot('00-portada'));
+await t.ev(() => window.__CL.startIntro(true));
+await t.sleep(1500);
+console.log(await t.shot('01-hub'));
+console.log('errors', t.errors);
+await t.close();

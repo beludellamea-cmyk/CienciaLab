@@ -1,0 +1,10 @@
+import {launch} from './h.mjs';
+const t = await launch();
+await t.ev(() => window.__CL.startIntro(true));
+await t.sleep(800);
+await t.page.screenshot({path:'tests/out/n0.png', clip:{x:0,y:520,width:260,height:200}});
+await t.ev(() => window.__CL.open('e-energia'));
+await t.sleep(1800);
+await t.page.screenshot({path:'tests/out/n1.png', clip:{x:0,y:520,width:260,height:200}});
+console.log(await t.ev(() => { const E = window.__CL.E; return {calls: E.renderer.info.render.calls, auto: E.renderer.autoClear, sc: E.renderer.getScissorTest(), vp: E.renderer.getViewport(new E.THREE.Vector4()).toArray()}; }));
+await t.close();

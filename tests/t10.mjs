@@ -1,0 +1,13 @@
+import {launch} from './h.mjs';
+const t = await launch();
+await t.ev(() => window.__CL.startIntro(true));
+await t.ev(() => window.__CL.open('m-microscopio'));
+await t.sleep(3000);
+await t.ev(() => { const M = window.__CL.E.mod.test; M.S.focus = 0.3; });
+await t.sleep(600);
+console.log(await t.shot('90-micro-cebolla'));
+await t.ev(() => { const M = window.__CL.E.mod.test; M.setSpec('mucosa'); M.setMag(100); M.S.focus = 0.48; });
+await t.sleep(900);
+console.log(await t.shot('91-micro-mucosa'));
+console.log('errors', t.errors.filter(e=>!e.includes('404')));
+await t.close();

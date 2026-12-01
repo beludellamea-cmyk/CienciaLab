@@ -1,0 +1,12 @@
+{
+  "name": "CIENCIALAB 3D",
+  "short_name": "CIENCIALAB",
+  "description": "Laboratorio 3D: ELECTROLAB (energía) y MICROVERSO (la célula)",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#120b3a",
+  "theme_color": "#120b3a",
+  "lang": "es",
+  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+}

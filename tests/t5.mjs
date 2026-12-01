@@ -1,0 +1,13 @@
+import {launch} from './h.mjs';
+const t = await launch();
+await t.ev(() => window.__CL.startIntro(true));
+await t.ev(() => window.__CL.open('e-hidro'));
+await t.sleep(2000);
+await t.ev(() => { const M = window.__CL.E.mod.test; M.setGate(0.8); });
+await t.sleep(3000);
+console.log(await t.shot('40-hidro'), JSON.stringify(await t.ev(() => window.__CL.E.mod.test.Pw()/1e6)));
+await t.ev(() => { const M = window.__CL.E.mod.test; M.doExplode(true); M.applyCut(true); });
+await t.sleep(3000);
+console.log(await t.shot('41-hidro-corte'));
+console.log('errors', t.errors.filter(e=>!e.includes('404')));
+await t.close();
